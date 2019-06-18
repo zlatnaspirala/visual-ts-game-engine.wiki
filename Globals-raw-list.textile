@@ -1,0 +1,311 @@
+ Globals
+Index
+Classes
+AppIcon
+BotBehavior
+Broadcaster
+BroadcasterMedia
+Browser
+ClientConfig
+ConnectorClient
+Counter
+GameMap
+GamePlay
+GlobalEvent
+Ioc
+LocalStorageMemory
+Network
+Resources
+Sound
+SpriteTextureComponent
+Starter
+StringsData
+TextComponent
+TextureComponent
+ViewPort
+VisualRender
+Interfaces
+IBotBehaviorOptions
+ICollectionEnemys
+ICollectionItem
+ICollisionFilter
+IConnectorMsg
+IDraw
+IGamePlayModel
+IGamePlayPlatformerMap
+IImageRes
+IMessageReceived
+IPoint
+ISound
+ISpriteShema
+IStaticItem
+IUniVector
+IUserRegData
+IVisualComponent
+Type aliases
+Addson
+NetMsg
+UniClick
+UniVector
+drawableObject
+imagesResource
+literalImageSrc
+worldElement
+Variables
+$
+appIcon
+dragging
+gamesList
+htmlHeader
+jsonHeaders
+master
+Functions
+byId
+bytesToSize
+createAppEvent
+decodeString
+encodeString
+encodeStringTest
+getDistance
+getElement
+getRandomColor
+randomIntFromTo
+rotateVector
+someRandomNumber
+validateEmail
+validatePassword
+Object literals
+HeaderTypes
+plarformerGameInfo
+scriptManager
+Type aliases
+Addson
+Addson: Array<object>
+Defined in src/libs/types/global.ts:23
+NetMsg
+NetMsg: IConnectorMsg | string
+Defined in src/libs/types/global.ts:25
+UniClick
+UniClick: MouseEvent | TouchEvent
+Defined in src/libs/types/global.ts:19
+UniVector
+UniVector: object
+Defined in src/libs/types/global.ts:21
+Type declaration
+[key: string]: any
+drawableObject
+drawableObject: HTMLImageElement | HTMLCanvasElement | HTMLVideoElement | ImageBitmap
+Defined in src/libs/types/global.ts:15
+imagesResource
+imagesResource: HTMLImageElement | HTMLImageElement[]
+Defined in src/libs/types/global.ts:16
+literalImageSrc
+literalImageSrc: string | string[]
+Defined in src/libs/types/global.ts:17
+worldElement
+worldElement: MouseConstraint | Composite | Constraint | Body | Body[] | Composite[] | Constraint[]
+Defined in src/libs/types/global.ts:8
+Make all clear here
+
+Variables
+Const $
+$: any = require("jquery")
+Defined in src/libs/class/networking/broadcaster.ts:3
+Const appIcon
+appIcon: AppIcon = new AppIcon(master.get.Browser)
+Defined in src/app.ts:26
+Let dragging
+dragging: object = function () {return {move (divid, xpos, ypos) {divid.style.left = xpos + "px";divid.style.top = ypos + "px";},startMoving (divid, container, evt) {evt = evt || window.event;const posX = evt.clientX,posY = evt.clientY,eWi = parseInt(divid.style.width, 10),eHe = parseInt(divid.style.height, 10),cWi = parseInt(document.getElementById(container).style.width, 10),cHe = parseInt(document.getElementById(container).style.height, 10);let divTop = divid.style.top,divLeft = divid.style.left;document.getElementById(container).style.cursor = "move";divTop = divTop.replace("px", "");divLeft = divLeft.replace("px", "");const diffX = posX - divLeft,diffY = posY - divTop;document.onmousemove = function (event) {const e = event || window.event;let aX, aY;try {aX = e.clientX - diffX,aY = e.clientY - diffY;} catch (err) {console.log(err);}if (aX < 0) { aX = 0; }if (aY < 0) { aY = 0; }if (aX + eWi > cWi) { aX = cWi - eWi; }if (aY + eHe > cHe) { aY = cHe - eHe; }dragging.move(divid, aX, aY);};},stopMoving (container) {const a = document.createElement("script");document.getElementById(container).style.cursor = "default";// document.onmousemove = function () {};document.onmousemove = undefined;},};}()
+Defined in src/libs/addons/drag/drag.ts:2
+Type declaration
+move: function
+move(divid: any, xpos: any, ypos: any): void
+Defined in src/libs/addons/drag/drag.ts:5
+Parameters
+divid: any
+xpos: any
+ypos: any
+Returns void
+startMoving: function
+startMoving(divid: any, container: any, evt: any): void
+Defined in src/libs/addons/drag/drag.ts:9
+Parameters
+divid: any
+container: any
+evt: any
+Returns void
+stopMoving: function
+stopMoving(container: any): void
+Defined in src/libs/addons/drag/drag.ts:44
+Parameters
+container: any
+Returns void
+Const gamesList
+gamesList: any[] = [plarformerGameInfo,]
+Defined in src/app.ts:21
+Const htmlHeader
+htmlHeader: Headers = new Headers({"Content-Type": "text/html","Accept": "text/plain",})
+Defined in src/libs/class/system.ts:102
+Const jsonHeaders
+jsonHeaders: Headers = new Headers({"Content-Type": "application/json","Accept": "application/json",})
+Defined in src/libs/class/system.ts:97
+Const master
+master: Ioc = new Ioc(gamesList)
+Defined in src/app.ts:25
+Functions
+byId
+byId(id: string): HTMLElement
+Defined in src/libs/class/system.ts:26
+Parameters
+id: string
+Returns HTMLElement
+bytesToSize
+bytesToSize(bytes: any): string
+Defined in src/libs/class/system.ts:53
+Parameters
+bytes: any
+Returns string
+createAppEvent
+createAppEvent(name: string, myDetails: any): CustomEvent
+Defined in src/libs/class/system.ts:34
+Parameters
+name: string
+myDetails: any
+Returns CustomEvent
+decodeString
+decodeString(str: any): string
+Defined in src/libs/class/system.ts:114
+Parameters
+str: any
+Returns string
+encodeString
+encodeString(str: any): any
+Defined in src/libs/class/system.ts:107
+Parameters
+str: any
+Returns any
+encodeStringTest
+encodeStringTest(str: any): any
+Defined in src/libs/class/system.ts:119
+Parameters
+str: any
+Returns any
+getDistance
+getDistance(pointA: IPoint, pointB: IPoint): number
+Defined in src/libs/class/math.ts:105
+Parameters
+pointA: IPoint
+pointB: IPoint
+Returns number
+getElement
+getElement(selector: any): any
+Defined in src/libs/class/system.ts:30
+Parameters
+selector: any
+Returns any
+getRandomColor
+getRandomColor(): string
+Defined in src/libs/class/system.ts:44
+Returns string
+randomIntFromTo
+randomIntFromTo(min: any, max: any): number
+Defined in src/libs/class/system.ts:61
+Parameters
+min: any
+max: any
+Returns number
+rotateVector
+rotateVector(vector: any, angle: any): object
+Defined in src/libs/class/math.ts:111
+Parameters
+vector: any
+angle: any
+Returns object
+x: number
+y: number
+someRandomNumber
+someRandomNumber(): string
+Defined in src/libs/class/math.ts:118
+Returns string
+validateEmail
+validateEmail(email: string): string | null
+Defined in src/libs/class/system.ts:65
+Parameters
+email: string
+Returns string | null
+validatePassword
+validatePassword(pass: string): boolean
+Defined in src/libs/class/system.ts:74
+Parameters
+pass: string
+Returns boolean
+Object literals
+Const HeaderTypes
+HeaderTypes: object
+Defined in src/libs/class/system.ts:81
+app
+app: string = "application/*"
+Defined in src/libs/class/system.ts:90
+appECMA
+appECMA: string = "application/ecmascript"
+Defined in src/libs/class/system.ts:93
+appJS
+appJS: string = "application/javascript"
+Defined in src/libs/class/system.ts:92
+appJson
+appJson: string = "application/json"
+Defined in src/libs/class/system.ts:91
+appOctetSteam
+appOctetSteam: string = "application/octet-stream"
+Defined in src/libs/class/system.ts:94
+audio
+audio: string = "audio/*"
+Defined in src/libs/class/system.ts:88
+html
+html: string = "text/html"
+Defined in src/libs/class/system.ts:83
+jpeg
+jpeg: string = "image/jpeg"
+Defined in src/libs/class/system.ts:84
+mp4
+mp4: string = "video/mp4"
+Defined in src/libs/class/system.ts:89
+mpeg
+mpeg: string = "audio/mpeg"
+Defined in src/libs/class/system.ts:86
+ogg
+ogg: string = "audio/ogg"
+Defined in src/libs/class/system.ts:87
+png
+png: string = "image/png"
+Defined in src/libs/class/system.ts:85
+textPlan
+textPlan: string = "text/plain"
+Defined in src/libs/class/system.ts:82
+Const plarformerGameInfo
+plarformerGameInfo: object
+Defined in src/app.ts:16
+plarformerGameInfo This is strong connection. html-components are on the same level with app.ts Put any parameters here.
+
+name
+name: string = "Crypto-Runner"
+Defined in src/app.ts:17
+title
+title: string = "PLAY PLATFORMER CRYPTO RUNNER!"
+Defined in src/app.ts:18
+Let scriptManager
+scriptManager: object
+Defined in src/libs/class/system.ts:3
+loaded
+loaded: object
+Defined in src/libs/class/system.ts:5
+Type declaration
+scriptManager_ID
+scriptManager_ID: number = 0
+Defined in src/libs/class/system.ts:4
+load
+load(src: string): void
+Defined in src/libs/class/system.ts:6
+Parameters
+src: string
+Returns void

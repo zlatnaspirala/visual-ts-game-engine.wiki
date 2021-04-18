@@ -9,7 +9,7 @@ To fix all dependency take a look at :
 [Visual ts game engine with npm service example project repo](https://github.com/zlatnaspirala/visual-ts-module)
 
 
-`
+```
 /**
  * Import global css
  */
@@ -55,10 +55,10 @@ master.get.Demo1.attachAppEvents();
  */
 (window as any).master = master;
 (window as any).demo1 = master.get.Demo1;
-`
+```
 
 
-`
+```
 import * as V from "visual-ts";
 
 /**
@@ -165,4 +165,4 @@ class Demo1 implements V.Interface.IGamePlayModelNoPlayer {
   }
 }
 export default Demo1;
-`
+```
